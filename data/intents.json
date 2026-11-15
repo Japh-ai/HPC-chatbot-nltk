@@ -2,18 +2,119 @@
     "intents": [
         {
             "tag": "greeting",
-            "patterns": ["hi", "hello", "good morning"],
-            "responses": ["Hi! I'm the HPC cluster assistant. How can I help you?"]
-        },
-        {
-            "tag": "submit_job",
             "patterns": [
-                "how do I submit a job",
-                "sbatch",
-                "run a script on the cluster"
+                "hi",
+                "hello",
+                "good morning",
+                "hey",
+                "good afternoon",
+                "good evening",
+                "hello there",
+                "hi, I have a question",
+                "hey, how are you?",
+                "greetings",
+                "howdy",
+                "hello assistant",
+                "hi, can I ask something?",
+                "good day",
+                "hiya",
+                "morning",
+                "hey bot",
+                "hello, is anyone there?",
+                "hi, I need some information",
+                "hello, good morning",
+                "hi! I'm new to the cluster",
+                "hey, anyone here?",
+                "hello, I need to ask about the cluster",
+                "good morning, I have a quick question",
+                "hi assistant",
+                "hey hello",
+                "hello friend",
+                "hi, how is it going?",
+                "good afternoon everyone",
+                "hey, quick question"
             ],
             "responses": [
-                "Create a SLURM script and submit it with: sbatch my_script.sh"
+                "Hi! I'm the HPC cluster assistant. How can I help you?",
+                "Hello! Ask me about connecting to the cluster, running jobs or using software."
+            ]
+        },
+        {
+            "tag": "goodbye",
+            "patterns": [
+                "bye",
+                "goodbye",
+                "see you later",
+                "bye bye",
+                "see you",
+                "that's all for today",
+                "I'm done",
+                "talk to you later",
+                "catch you later",
+                "have a nice day",
+                "good night",
+                "I have to go",
+                "that is all",
+                "see ya",
+                "farewell",
+                "nothing else, bye",
+                "ok bye",
+                "I'm leaving now",
+                "end the conversation",
+                "bye, have a good day",
+                "ok, that's everything, bye",
+                "see you tomorrow",
+                "goodbye and have a nice weekend",
+                "I'm finished, bye",
+                "talk soon",
+                "bye for now",
+                "that's it, see you",
+                "time to go, bye",
+                "logging off now",
+                "see you next time"
+            ],
+            "responses": [
+                "Goodbye! If you have more questions, feel free to ask.",
+                "See you! Good luck with your jobs."
+            ]
+        },
+        {
+            "tag": "thanks",
+            "patterns": [
+                "thanks",
+                "thank you",
+                "appreciate it",
+                "thanks a lot",
+                "thank you so much",
+                "many thanks",
+                "thanks for the help",
+                "that helped, thanks",
+                "great, thank you",
+                "perfect, thanks",
+                "awesome thanks",
+                "thx",
+                "ty",
+                "much appreciated",
+                "thanks, that worked",
+                "cheers",
+                "you're very helpful",
+                "that solved my problem",
+                "thank you for your help",
+                "thanks, that's exactly what I needed",
+                "thank you, it works now",
+                "great answer, thanks",
+                "thanks for explaining",
+                "ok thanks",
+                "thank you very much",
+                "that was useful, thanks",
+                "thanks a bunch",
+                "nice, thank you",
+                "thanks, my job is running now",
+                "really appreciate the help"
+            ],
+            "responses": [
+                "You're welcome! Happy to help.",
+                "Glad I could help!"
             ]
         },
         {
@@ -21,76 +122,38 @@
             "patterns": [
                 "I need help",
                 "can you assist me",
-                "how do I get support"
+                "how do I get support",
+                "I have a problem with the cluster",
+                "who can help me",
+                "how do I contact the HPC team",
+                "I want to talk to a person",
+                "open a support ticket",
+                "where is the documentation",
+                "contact support",
+                "can I speak to an administrator",
+                "I need assistance",
+                "what is the support email",
+                "where can I find the user guide",
+                "my problem is not listed",
+                "report a problem",
+                "help me please",
+                "how do I reach the sysadmins",
+                "I need a human",
+                "I need help with the cluster",
+                "I have an issue nobody can solve",
+                "who do I ask about my account",
+                "is there a help desk",
+                "how can I get technical support",
+                "where can I ask questions about the HPC",
+                "my question is not here",
+                "can someone from IT help me",
+                "I'd like to talk to the support team",
+                "how do I send a ticket to the HPC team",
+                "where is the HPC user manual"
             ],
             "responses": [
                 "You can contact the HPC support team at support@hpc.edu",
-                "Check the documentation at https://hpc.edu/docs for more information."
-            ]
-        },
-        {
-            "tag": "check_job_status",
-            "patterns": [
-                "how do I check my job status",
-                "squeue",
-                "is my job running"
-            ],
-            "responses": [
-                "Use the command: squeue -u your_username to check the status of your jobs."
-            ]
-        },
-        {
-            "tag": "cancel_job",
-            "patterns": [
-                "how do I cancel a job",
-                "scancel",
-                "stop my job"
-            ],
-            "responses": [
-                "Use the command: scancel job_id to cancel a specific job."
-            ]
-        },
-        {
-            "tag": "goodbye",
-            "patterns": ["bye", "goodbye", "see you later"],
-            "responses": ["Goodbye! If you have more questions, feel free to ask."]
-        },
-        {
-            "tag": "thanks",
-            "patterns": ["thanks", "thank you", "appreciate it"],
-            "responses": ["You're welcome! Happy to help."]
-        },        
-        {
-            "tag": "job_submission_error",
-            "patterns": [
-                "my job failed to submit",
-                "sbatch error",
-                "submission error"
-            ],
-            "responses": [
-                "Please check your SLURM script for errors and ensure you have the correct permissions."
-            ]
-        },
-        {
-            "tag": "module_load",
-            "patterns": [
-                "how do I load a module",
-                "module load",
-                "load software"
-            ],
-            "responses": [
-                "Use the command: module load module_name to load the desired software module."
-            ]
-        },
-        {
-            "tag": "module_list",
-            "patterns": [
-                "how do I see available modules",
-                "list modules",
-                "what software is available"
-            ],
-            "responses": [
-                "Use the command: module avail to see a list of available software modules."
+                "Check the documentation at https://hpc.edu/docs or email support@hpc.edu"
             ]
         },
         {
@@ -98,10 +161,345 @@
             "patterns": [
                 "how do I connect to the cluster",
                 "ssh to cluster",
-                "login to HPC"
+                "login to HPC",
+                "how to log in to the cluster",
+                "what is the ssh command",
+                "access the HPC server",
+                "connect remotely to the cluster",
+                "how can I access the login node",
+                "ssh connection",
+                "what is the cluster address",
+                "log into the supercomputer",
+                "how do I sign in to the HPC",
+                "connect from windows",
+                "use putty to connect",
+                "ssh connection refused",
+                "connection timed out when I ssh",
+                "I can't connect to the cluster",
+                "permission denied publickey",
+                "ssh says host unreachable",
+                "how do I ssh into the HPC",
+                "what username do I use to log in",
+                "connect to the login node with ssh",
+                "I cannot log in to the cluster",
+                "ssh: connect to host port 22: connection refused",
+                "how do I access the cluster from home",
+                "do I need VPN to connect",
+                "how do I set up ssh keys",
+                "log in with my university account",
+                "ssh connection keeps timing out",
+                "how to open a terminal on the cluster"
             ],
             "responses": [
-                "You can connect to the HPC cluster using SSH: ssh username@cluster_address"
+                "Connect with: ssh username@cluster_address. If the connection is refused or times out, check that you are on the university network or VPN and that your username is correct."
+            ]
+        },
+        {
+            "tag": "submit_job",
+            "patterns": [
+                "how do I submit a job",
+                "sbatch",
+                "run a script on the cluster",
+                "submit a batch job",
+                "send a job to the queue",
+                "how to use sbatch",
+                "launch a job",
+                "run my program on the cluster",
+                "start a new job",
+                "how do I run a python script on the cluster",
+                "submit a slurm script",
+                "queue a job",
+                "execute my code on the compute nodes",
+                "how do I request a gpu for my job",
+                "create a job script",
+                "run a simulation on the HPC",
+                "batch job submission",
+                "how to launch a parallel job",
+                "submit my work",
+                "how do I submit a job with sbatch",
+                "submit a job script to slurm",
+                "run a job on the gpu nodes",
+                "how to send my script to the cluster",
+                "I want to run my code on the cluster",
+                "submit a job array",
+                "what goes in a slurm job script",
+                "how to request cpus for a job",
+                "run a long job on the cluster",
+                "how do I start a batch job",
+                "submit a python job"
+            ],
+            "responses": [
+                "Create a SLURM script and submit it with: sbatch my_script.sh",
+                "Write a job script with your #SBATCH options (time, memory, partition) and submit it with: sbatch my_script.sh"
+            ]
+        },
+        {
+            "tag": "check_job_status",
+            "patterns": [
+                "how do I check my job status",
+                "squeue",
+                "is my job running",
+                "see my jobs",
+                "list my running jobs",
+                "is my job pending",
+                "check the queue",
+                "why is my job pending",
+                "job status",
+                "where is my job in the queue",
+                "show my jobs",
+                "how long until my job starts",
+                "has my job finished",
+                "monitor my job",
+                "is my job done",
+                "view job progress",
+                "check if my job completed",
+                "what jobs do I have running",
+                "squeue -u",
+                "check the status of my job",
+                "my job is stuck in pending",
+                "how to see my job queue",
+                "is job 12345 active",
+                "show the state of my jobs",
+                "how do I know if my job finished",
+                "why is my job not starting",
+                "check job progress with squeue",
+                "see all my pending jobs",
+                "what does PD mean in squeue",
+                "get information about a running job"
+            ],
+            "responses": [
+                "Use the command: squeue -u your_username to check the status of your jobs.",
+                "Run squeue -u your_username. PD means pending and R means running. For finished jobs, use sacct -j job_id."
+            ]
+        },
+        {
+            "tag": "cancel_job",
+            "patterns": [
+                "how do I cancel a job",
+                "scancel",
+                "stop my job",
+                "kill my job",
+                "terminate a job",
+                "delete a job from the queue",
+                "abort my job",
+                "cancel all my jobs",
+                "remove a job",
+                "stop a running job",
+                "end my job",
+                "how to kill a slurm job",
+                "I submitted the wrong job",
+                "cancel a pending job",
+                "stop the simulation",
+                "halt my job",
+                "scancel job id",
+                "I want to cancel my job",
+                "get rid of my job",
+                "cancel my running job",
+                "how to stop a job in slurm",
+                "kill a job with scancel",
+                "delete my pending jobs",
+                "stop job 12345",
+                "cancel the job I just submitted",
+                "terminate all my jobs",
+                "how do I remove my job from the queue",
+                "abort a running simulation",
+                "kill all my jobs",
+                "I need to stop a job right now"
+            ],
+            "responses": [
+                "Use the command: scancel job_id to cancel a specific job.",
+                "Cancel one job with scancel job_id, or all your jobs with scancel -u your_username."
+            ]
+        },
+        {
+            "tag": "job_submission_error",
+            "patterns": [
+                "my job failed to submit",
+                "sbatch error",
+                "submission error",
+                "sbatch: error: batch job submission failed",
+                "invalid partition specified",
+                "my job script has an error",
+                "job rejected",
+                "sbatch returns an error",
+                "invalid account",
+                "requested node configuration is not available",
+                "my job won't submit",
+                "error when submitting a job",
+                "job submission failed",
+                "unrecognized option in my script",
+                "my job fails immediately",
+                "why did my job fail",
+                "job failed",
+                "my batch script doesn't work",
+                "invalid time limit specification",
+                "sbatch: error: invalid partition name specified",
+                "my job script gives an error when I submit it",
+                "submission failed with invalid account",
+                "sbatch error: memory specification can not be satisfied",
+                "why does sbatch reject my job",
+                "error: unable to allocate resources",
+                "job violates accounting policy",
+                "invalid qos specification",
+                "my job submission gets an error",
+                "slurm error when submitting",
+                "batch job submission failed: requested time limit is invalid"
+            ],
+            "responses": [
+                "Check your SLURM script: the partition, account, time limit and resource requests must be valid. Read the error message and the job's output file (slurm-job_id.out) for details."
+            ]
+        },
+        {
+            "tag": "out_of_memory",
+            "patterns": [
+                "my job ran out of memory",
+                "out of memory error",
+                "oom killed",
+                "job killed due to memory",
+                "slurmstepd: error: detected oom-kill event",
+                "exceeded memory limit",
+                "how do I request more memory",
+                "memory error in my job",
+                "my job crashed because of memory",
+                "MemoryError in python",
+                "CUDA out of memory",
+                "increase job memory",
+                "how to use the --mem option",
+                "not enough RAM for my job",
+                "job terminated by the memory limit",
+                "set memory in my sbatch script",
+                "how much memory can I use",
+                "my process was killed for using too much memory",
+                "oom-kill",
+                "my job was killed for exceeding memory",
+                "how much memory should I request",
+                "out of memory on the gpu",
+                "job failed with oom error",
+                "slurm killed my job because of memory",
+                "request more ram in sbatch",
+                "#SBATCH --mem",
+                "my program uses too much memory",
+                "torch.cuda.OutOfMemoryError",
+                "memory limit exceeded in slurm",
+                "how to check memory usage of my job"
+            ],
+            "responses": [
+                "Your job used more memory than it requested. Increase it in your script with #SBATCH --mem=16G (or --mem-per-cpu), or reduce your program's memory use. Check a finished job's usage with: sacct -j job_id --format=JobID,MaxRSS,ReqMem"
+            ]
+        },
+        {
+            "tag": "module_load",
+            "patterns": [
+                "how do I load a module",
+                "module load",
+                "load software",
+                "load python",
+                "how to use tensorflow on the cluster",
+                "enable gcc",
+                "load cuda",
+                "how do I use matlab",
+                "module not found",
+                "python: command not found",
+                "how to activate a software package",
+                "load a specific version",
+                "use anaconda on the cluster",
+                "set up R",
+                "module load error",
+                "how to load openmpi",
+                "where is python on the cluster",
+                "my program says command not found",
+                "unable to locate a modulefile",
+                "load the python module",
+                "how to load cuda for my gpu job",
+                "module load python",
+                "how do I use pytorch on the cluster",
+                "command not found when I run my program",
+                "how to load gcc",
+                "ModuleCmd_Load.c error",
+                "load a module in my job script",
+                "how do I switch module versions",
+                "use conda on the cluster",
+                "module: command not found"
+            ],
+            "responses": [
+                "Load software with: module load name/version (for example, module load python/3.11). If you get 'module not found' or 'command not found', check the exact name and version with: module avail"
+            ]
+        },
+        {
+            "tag": "module_list",
+            "patterns": [
+                "how do I see available modules",
+                "list modules",
+                "what software is available",
+                "module avail",
+                "which modules are installed",
+                "show available software",
+                "is pytorch installed",
+                "what versions of python are available",
+                "search for a module",
+                "module spider",
+                "list installed software",
+                "what compilers are available",
+                "does the cluster have matlab",
+                "which libraries are available",
+                "show all modules",
+                "find a software package",
+                "what programs can I use",
+                "available applications",
+                "is there a newer version of gcc",
+                "which python versions can I load",
+                "list all available modules",
+                "what software does the cluster have",
+                "is cuda available on the cluster",
+                "show me the installed modules",
+                "search for tensorflow module",
+                "which version of gcc is installed",
+                "can I see the software list",
+                "what modules exist",
+                "check if a software is installed",
+                "is R installed on the cluster"
+            ],
+            "responses": [
+                "Use the command: module avail to see a list of available software modules.",
+                "Run module avail to list all software, or module spider name to search for a specific package."
+            ]
+        },
+        {
+            "tag": "out_of_scope",
+            "patterns": [
+                "what time is it",
+                "who won the game last night",
+                "tell me something funny",
+                "what is the capital of france",
+                "recommend a movie",
+                "how do I cook pasta",
+                "what's your favorite color",
+                "play some music",
+                "how old are you",
+                "what is the meaning of life",
+                "book a flight",
+                "translate this to spanish",
+                "what's in the news",
+                "order a pizza",
+                "do you like football",
+                "write me a poem",
+                "is it going to rain tomorrow",
+                "who is the president",
+                "what should I eat for dinner",
+                "who are you dating",
+                "how do I fix my car",
+                "what's the best phone",
+                "what is 2 plus 2",
+                "sing a song",
+                "where is the nearest restaurant",
+                "how tall is mount everest",
+                "can you do my homework",
+                "what movies are playing",
+                "what is bitcoin worth",
+                "do you have feelings"
+            ],
+            "responses": [
+                "Sorry, I can only help with questions about the HPC cluster: connecting, jobs, software and support."
             ]
         }
     ]
