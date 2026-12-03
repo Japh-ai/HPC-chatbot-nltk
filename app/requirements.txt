@@ -1,0 +1,13 @@
+# Dependencies of the Streamlit app on Streamlit Community Cloud.
+# The models are included so the app can run in local mode when the API is offline.
+# CPU-only PyTorch: the default build includes CUDA libraries that are several GB.
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit>=1.45
+requests>=2.31
+Pillow>=10.0
+numpy>=1.26
+nltk==3.10.4
+scikit-learn==1.9.1  # same version that saved models/text_classifier.joblib
+joblib>=1.2
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
