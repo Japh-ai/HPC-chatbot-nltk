@@ -120,8 +120,8 @@ class HPCAgent:
         options = [r for r in self.assistant.responses[intent] if r not in conversation.last_solution]
         if options:
             conversation.last_solution = options[0]
-            return f"Let's try another way: {options[0]}"
-        return f"Please double-check these steps: {self.assistant.responses[intent][0]}"
+            return f"Let's try another way: {options[0].rstrip('.')}."
+        return f"Please double-check these steps: {self.assistant.responses[intent][0].rstrip('.')}."
 
     @staticmethod
     def _ticket(conversation, text, result):

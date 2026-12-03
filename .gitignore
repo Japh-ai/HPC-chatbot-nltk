@@ -8,3 +8,7 @@ data/images_unseen_fonts/
 .vscode/
 logs/
 .streamlit/secrets.toml
+
+# Deliverable reports are submitted directly, not published in the repository
+docs/*.docx
+docs/*.pdf
