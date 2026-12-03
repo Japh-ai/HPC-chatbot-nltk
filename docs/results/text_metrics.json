@@ -1,0 +1,290 @@
+{
+  "train_size": 312,
+  "test_size": 78,
+  "vocab_lemma": 312,
+  "vocab_stem": 302,
+  "features": {
+    "BoW": 274,
+    "TF-IDF": 274,
+    "TF-IDF + char n-grams": 2536
+  },
+  "cross_validation": [
+    {
+      "representation": "TF-IDF + char n-grams",
+      "normalization": "lemma",
+      "model": "SVM",
+      "accuracy (%)": 77.0,
+      "F1 macro (%)": 76.5
+    },
+    {
+      "representation": "TF-IDF + char n-grams",
+      "normalization": "stem",
+      "model": "SVM",
+      "accuracy (%)": 77.0,
+      "F1 macro (%)": 76.5
+    },
+    {
+      "representation": "TF-IDF",
+      "normalization": "lemma",
+      "model": "SVM",
+      "accuracy (%)": 76.3,
+      "F1 macro (%)": 76.1
+    },
+    {
+      "representation": "TF-IDF",
+      "normalization": "stem",
+      "model": "SVM",
+      "accuracy (%)": 75.7,
+      "F1 macro (%)": 75.4
+    },
+    {
+      "representation": "BoW",
+      "normalization": "stem",
+      "model": "SVM",
+      "accuracy (%)": 74.7,
+      "F1 macro (%)": 74.4
+    },
+    {
+      "representation": "BoW",
+      "normalization": "lemma",
+      "model": "SVM",
+      "accuracy (%)": 74.4,
+      "F1 macro (%)": 74.0
+    },
+    {
+      "representation": "TF-IDF + char n-grams",
+      "normalization": "stem",
+      "model": "Naive Bayes",
+      "accuracy (%)": 72.1,
+      "F1 macro (%)": 70.6
+    },
+    {
+      "representation": "TF-IDF + char n-grams",
+      "normalization": "lemma",
+      "model": "Naive Bayes",
+      "accuracy (%)": 71.5,
+      "F1 macro (%)": 69.8
+    },
+    {
+      "representation": "TF-IDF",
+      "normalization": "lemma",
+      "model": "Naive Bayes",
+      "accuracy (%)": 70.2,
+      "F1 macro (%)": 69.2
+    },
+    {
+      "representation": "BoW",
+      "normalization": "stem",
+      "model": "Naive Bayes",
+      "accuracy (%)": 70.2,
+      "F1 macro (%)": 69.1
+    },
+    {
+      "representation": "TF-IDF",
+      "normalization": "stem",
+      "model": "Naive Bayes",
+      "accuracy (%)": 69.9,
+      "F1 macro (%)": 68.7
+    },
+    {
+      "representation": "BoW",
+      "normalization": "lemma",
+      "model": "Naive Bayes",
+      "accuracy (%)": 69.3,
+      "F1 macro (%)": 68.5
+    }
+  ],
+  "test": [
+    {
+      "model": "Naive Bayes",
+      "accuracy (%)": 70.51282051282051,
+      "precision (%)": 67.33211233211233,
+      "recall (%)": 70.51282051282051,
+      "F1 (%)": 67.82525167140551
+    },
+    {
+      "model": "SVM",
+      "accuracy (%)": 80.76923076923077,
+      "precision (%)": 84.24159174159175,
+      "recall (%)": 80.76923076923077,
+      "F1 (%)": 81.0229890772877
+    }
+  ],
+  "svm_per_class": {
+    "cancel_job": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8333333333333334,
+      "support": 6.0
+    },
+    "check_job_status": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "connect_to_cluster": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "get_help": {
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7272727272727273,
+      "support": 6.0
+    },
+    "goodbye": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 6.0
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "job_submission_error": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 6.0
+    },
+    "module_list": {
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7272727272727273,
+      "support": 6.0
+    },
+    "module_load": {
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7272727272727273,
+      "support": 6.0
+    },
+    "out_of_memory": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "out_of_scope": {
+      "precision": 0.5454545454545454,
+      "recall": 1.0,
+      "f1-score": 0.7058823529411765,
+      "support": 6.0
+    },
+    "submit_job": {
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.7142857142857143,
+      "support": 6.0
+    },
+    "thanks": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8333333333333334,
+      "support": 6.0
+    },
+    "accuracy": 0.8076923076923077,
+    "macro avg": {
+      "precision": 0.8424159174159175,
+      "recall": 0.8076923076923077,
+      "f1-score": 0.8102298907728771,
+      "support": 78.0
+    },
+    "weighted avg": {
+      "precision": 0.8424159174159175,
+      "recall": 0.8076923076923077,
+      "f1-score": 0.8102298907728771,
+      "support": 78.0
+    }
+  },
+  "svm_errors": [
+    {
+      "text": "sbatch error: memory specification can not be satisfied",
+      "expected": "job_submission_error",
+      "predicted": "out_of_memory"
+    },
+    {
+      "text": "end my job",
+      "expected": "cancel_job",
+      "predicted": "check_job_status"
+    },
+    {
+      "text": "slurm error when submitting",
+      "expected": "job_submission_error",
+      "predicted": "submit_job"
+    },
+    {
+      "text": "enable gcc",
+      "expected": "module_load",
+      "predicted": "module_list"
+    },
+    {
+      "text": "how do I reach the sysadmins",
+      "expected": "get_help",
+      "predicted": "out_of_scope"
+    },
+    {
+      "text": "run a simulation on the HPC",
+      "expected": "submit_job",
+      "predicted": "cancel_job"
+    },
+    {
+      "text": "I'm done",
+      "expected": "goodbye",
+      "predicted": "out_of_scope"
+    },
+    {
+      "text": "greetings",
+      "expected": "greeting",
+      "predicted": "out_of_scope"
+    },
+    {
+      "text": "which python versions can I load",
+      "expected": "module_list",
+      "predicted": "module_load"
+    },
+    {
+      "text": "what programs can I use",
+      "expected": "module_list",
+      "predicted": "submit_job"
+    },
+    {
+      "text": "where is python on the cluster",
+      "expected": "module_load",
+      "predicted": "submit_job"
+    },
+    {
+      "text": "how do I sign in to the HPC",
+      "expected": "connect_to_cluster",
+      "predicted": "get_help"
+    },
+    {
+      "text": "see you next time",
+      "expected": "goodbye",
+      "predicted": "out_of_scope"
+    },
+    {
+      "text": "I have an issue nobody can solve",
+      "expected": "get_help",
+      "predicted": "thanks"
+    },
+    {
+      "text": "cheers",
+      "expected": "thanks",
+      "predicted": "out_of_scope"
+    }
+  ],
+  "first_version_messages": {
+    "Rules + original dataset (first version)": 28,
+    "Rules + expanded dataset": 28,
+    "Naive Bayes": 31,
+    "SVM": 31
+  },
+  "first_version_total": 34
+}

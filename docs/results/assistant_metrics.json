@@ -1,0 +1,285 @@
+{
+  "end_to_end": [
+    {
+      "images": "test set (training font)",
+      "correct (%)": 97.8,
+      "asked to describe (%)": 0.5,
+      "wrong (%)": 1.6
+    },
+    {
+      "images": "unseen fonts",
+      "correct (%)": 95.5,
+      "asked to describe (%)": 1.5,
+      "wrong (%)": 3.0
+    }
+  ],
+  "thresholds": [
+    {
+      "images": "test set (training font)",
+      "threshold": 0.0,
+      "answered (%)": 100.0,
+      "correct among answered (%)": 98.37837837837839
+    },
+    {
+      "images": "test set (training font)",
+      "threshold": 0.5,
+      "answered (%)": 100.0,
+      "correct among answered (%)": 98.37837837837839
+    },
+    {
+      "images": "test set (training font)",
+      "threshold": 0.6,
+      "answered (%)": 99.45945945945945,
+      "correct among answered (%)": 98.36956521739131
+    },
+    {
+      "images": "test set (training font)",
+      "threshold": 0.7,
+      "answered (%)": 97.83783783783784,
+      "correct among answered (%)": 98.34254143646409
+    },
+    {
+      "images": "test set (training font)",
+      "threshold": 0.8,
+      "answered (%)": 96.75675675675676,
+      "correct among answered (%)": 98.88268156424581
+    },
+    {
+      "images": "test set (training font)",
+      "threshold": 0.9,
+      "answered (%)": 92.97297297297297,
+      "correct among answered (%)": 99.4186046511628
+    },
+    {
+      "images": "unseen fonts",
+      "threshold": 0.0,
+      "answered (%)": 100.0,
+      "correct among answered (%)": 96.5
+    },
+    {
+      "images": "unseen fonts",
+      "threshold": 0.5,
+      "answered (%)": 100.0,
+      "correct among answered (%)": 96.5
+    },
+    {
+      "images": "unseen fonts",
+      "threshold": 0.6,
+      "answered (%)": 98.5,
+      "correct among answered (%)": 96.95431472081218
+    },
+    {
+      "images": "unseen fonts",
+      "threshold": 0.7,
+      "answered (%)": 96.5,
+      "correct among answered (%)": 97.40932642487047
+    },
+    {
+      "images": "unseen fonts",
+      "threshold": 0.8,
+      "answered (%)": 95.0,
+      "correct among answered (%)": 97.89473684210527
+    },
+    {
+      "images": "unseen fonts",
+      "threshold": 0.9,
+      "answered (%)": 90.0,
+      "correct among answered (%)": 98.33333333333333
+    }
+  ],
+  "demos": {
+    "text": [
+      {
+        "text": "hi",
+        "image": null,
+        "reply": "Hello! Ask me about connecting to the cluster, running jobs or using software.",
+        "intent": "greeting",
+        "source": "text",
+        "text_intent": "greeting",
+        "text_confidence": 0.742221106307845,
+        "image_class": null,
+        "image_confidence": null
+      },
+      {
+        "text": "how do I connect to the cluster?",
+        "image": null,
+        "reply": "Connect with: ssh username@cluster_address. If the connection is refused or times out, check that you are on the university network or VPN and that your username is correct.",
+        "intent": "connect_to_cluster",
+        "source": "text",
+        "text_intent": "connect_to_cluster",
+        "text_confidence": 0.7511682753845926,
+        "image_class": null,
+        "image_confidence": null
+      },
+      {
+        "text": "my job got oom killed, what should I do?",
+        "image": null,
+        "reply": "Your job used more memory than it requested. Increase it in your script with #SBATCH --mem=16G (or --mem-per-cpu), or reduce your program's memory use. Check a finished job's usage with: sacct -j job_id --format=JobID,MaxRSS,ReqMem",
+        "intent": "out_of_memory",
+        "source": "text",
+        "text_intent": "out_of_memory",
+        "text_confidence": 0.6006695811346185,
+        "image_class": null,
+        "image_confidence": null
+      },
+      {
+        "text": "how can I see if my job is still pending?",
+        "image": null,
+        "reply": "Run squeue -u your_username. PD means pending and R means running. For finished jobs, use sacct -j job_id.",
+        "intent": "check_job_status",
+        "source": "text",
+        "text_intent": "check_job_status",
+        "text_confidence": 0.6490323740310964,
+        "image_class": null,
+        "image_confidence": null
+      },
+      {
+        "text": "what's the capital of france?",
+        "image": null,
+        "reply": "Sorry, I can only help with questions about the HPC cluster: connecting, jobs, software and support.",
+        "intent": "out_of_scope",
+        "source": "text",
+        "text_intent": "out_of_scope",
+        "text_confidence": 0.636192030281985,
+        "image_class": null,
+        "image_confidence": null
+      },
+      {
+        "text": "asdf qwer",
+        "image": null,
+        "reply": "Sorry, I didn't understand that. Can you please rephrase?",
+        "intent": null,
+        "source": "fallback",
+        "text_intent": null,
+        "text_confidence": 0.24042575391722246,
+        "image_class": null,
+        "image_confidence": null
+      },
+      {
+        "text": "thanks!",
+        "image": null,
+        "reply": "Glad I could help!",
+        "intent": "thanks",
+        "source": "text",
+        "text_intent": "thanks",
+        "text_confidence": 0.7922949236359922,
+        "image_class": null,
+        "image_confidence": null
+      }
+    ],
+    "screenshot": [
+      {
+        "text": null,
+        "image": "ssh_error_0213.jpg",
+        "reply": "Your screenshot shows an SSH connection error. Connect with: ssh username@cluster_address. If the connection is refused or times out, check that you are on the university network or VPN and that your username is correct.",
+        "intent": "connect_to_cluster",
+        "source": "image",
+        "text_intent": null,
+        "text_confidence": 0.0,
+        "image_class": "ssh_error",
+        "image_confidence": 0.9624397158622742
+      },
+      {
+        "text": null,
+        "image": "sbatch_error_0213.jpg",
+        "reply": "I couldn't identify what your screenshot shows (it may be sbatch_error, 56% confidence). Could you describe the problem or paste the error message?",
+        "intent": null,
+        "source": "fallback",
+        "text_intent": null,
+        "text_confidence": 0.0,
+        "image_class": "sbatch_error",
+        "image_confidence": 0.5609416961669922
+      },
+      {
+        "text": null,
+        "image": "module_not_found_0213.jpg",
+        "reply": "Your screenshot shows that a module or program could not be found. Load software with: module load name/version (for example, module load python/3.11). If you get 'module not found' or 'command not found', check the exact name and version with: module avail",
+        "intent": "module_load",
+        "source": "image",
+        "text_intent": null,
+        "text_confidence": 0.0,
+        "image_class": "module_not_found",
+        "image_confidence": 0.9912757873535156
+      },
+      {
+        "text": null,
+        "image": "squeue_output_0213.jpg",
+        "reply": "Your screenshot shows your job queue (squeue). Run squeue -u your_username. PD means pending and R means running. For finished jobs, use sacct -j job_id.",
+        "intent": "check_job_status",
+        "source": "image",
+        "text_intent": null,
+        "text_confidence": 0.0,
+        "image_class": "squeue_output",
+        "image_confidence": 0.9999982118606567
+      },
+      {
+        "text": null,
+        "image": "out_of_memory_0213.jpg",
+        "reply": "Your screenshot shows a job that ran out of memory. Your job used more memory than it requested. Increase it in your script with #SBATCH --mem=16G (or --mem-per-cpu), or reduce your program's memory use. Check a finished job's usage with: sacct -j job_id --format=JobID,MaxRSS,ReqMem",
+        "intent": "out_of_memory",
+        "source": "image",
+        "text_intent": null,
+        "text_confidence": 0.0,
+        "image_class": "out_of_memory",
+        "image_confidence": 0.9997110962867737
+      }
+    ],
+    "combined": [
+      {
+        "text": "Hi, I got this when I submitted my job. What's wrong?",
+        "image": "sbatch_error_0216.jpg",
+        "reply": "Your screenshot shows sbatch rejecting your job. Check your SLURM script: the partition, account, time limit and resource requests must be valid. Read the error message and the job's output file (slurm-job_id.out) for details.",
+        "intent": "job_submission_error",
+        "source": "image",
+        "text_intent": "cancel_job",
+        "text_confidence": 0.4571312284673345,
+        "image_class": "sbatch_error",
+        "image_confidence": 0.9993219375610352
+      },
+      {
+        "text": "My training stopped, here is the log",
+        "image": "out_of_memory_0218.jpg",
+        "reply": "Your screenshot shows a job that ran out of memory. Your job used more memory than it requested. Increase it in your script with #SBATCH --mem=16G (or --mem-per-cpu), or reduce your program's memory use. Check a finished job's usage with: sacct -j job_id --format=JobID,MaxRSS,ReqMem",
+        "intent": "out_of_memory",
+        "source": "image",
+        "text_intent": "cancel_job",
+        "text_confidence": 0.38100628884277327,
+        "image_class": "out_of_memory",
+        "image_confidence": 0.9993345141410828
+      },
+      {
+        "text": "can you help me with this?",
+        "image": "ssh_error_0000.jpg",
+        "reply": "Your screenshot shows an SSH connection error. Connect with: ssh username@cluster_address. If the connection is refused or times out, check that you are on the university network or VPN and that your username is correct.",
+        "intent": "connect_to_cluster",
+        "source": "image",
+        "text_intent": "get_help",
+        "text_confidence": 0.7176456915446109,
+        "image_class": "ssh_error",
+        "image_confidence": 0.9999984502792358
+      },
+      {
+        "text": "why can't I load python?",
+        "image": "text_confusion_matrices.png",
+        "reply": "I couldn't identify your screenshot with confidence, but based on your message: Load software with: module load name/version (for example, module load python/3.11). If you get 'module not found' or 'command not found', check the exact name and version with: module avail",
+        "intent": "module_load",
+        "source": "text",
+        "text_intent": "module_load",
+        "text_confidence": 0.6767327714885792,
+        "image_class": "squeue_output",
+        "image_confidence": 0.5147956013679504
+      },
+      {
+        "text": "here is my screenshot",
+        "image": "grace_hopper.jpg",
+        "reply": "Your screenshot shows an SSH connection error. Connect with: ssh username@cluster_address. If the connection is refused or times out, check that you are on the university network or VPN and that your username is correct.",
+        "intent": "connect_to_cluster",
+        "source": "image",
+        "text_intent": null,
+        "text_confidence": 0.20765408580580563,
+        "image_class": "ssh_error",
+        "image_confidence": 0.6260973811149597
+      }
+    ]
+  }
+}
