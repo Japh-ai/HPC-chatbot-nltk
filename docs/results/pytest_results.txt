@@ -1,0 +1,37 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\jorge\miniconda3\envs\ml\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\jorge\Documents\TecMilenio\desarrollo_de_apps\HPC-chatbot-nltk
+plugins: anyio-4.15.1, langsmith-0.12.5
+collecting ... collected 28 items
+
+tests/test_agent.py::test_answers_a_question_and_asks_for_feedback PASSED [  3%]
+tests/test_agent.py::test_confirmation_closes_the_problem PASSED         [  7%]
+tests/test_agent.py::test_escalates_after_two_failed_solutions PASSED    [ 10%]
+tests/test_agent.py::test_asks_for_clarification_then_escalates PASSED   [ 14%]
+tests/test_agent.py::test_escalates_when_the_user_asks_for_a_person PASSED [ 17%]
+tests/test_agent.py::test_question_with_still_is_not_a_complaint PASSED  [ 21%]
+tests/test_agent.py::test_screenshot_decides_the_answer PASSED           [ 25%]
+tests/test_agent.py::test_goodbye_closes_the_conversation PASSED         [ 28%]
+tests/test_api.py::test_health PASSED                                    [ 32%]
+tests/test_api.py::test_chat_with_text PASSED                            [ 35%]
+tests/test_api.py::test_chat_with_screenshot PASSED                      [ 39%]
+tests/test_api.py::test_session_keeps_the_conversation PASSED            [ 42%]
+tests/test_api.py::test_predict_text PASSED                              [ 46%]
+tests/test_api.py::test_predict_image PASSED                             [ 50%]
+tests/test_api.py::test_invalid_requests_return_clear_errors[request_kwargs0-400] PASSED [ 53%]
+tests/test_api.py::test_invalid_requests_return_clear_errors[request_kwargs1-400] PASSED [ 57%]
+tests/test_api.py::test_invalid_requests_return_clear_errors[request_kwargs2-415] PASSED [ 60%]
+tests/test_api.py::test_invalid_requests_return_clear_errors[request_kwargs3-415] PASSED [ 64%]
+tests/test_api.py::test_invalid_requests_return_clear_errors[request_kwargs4-413] PASSED [ 67%]
+tests/test_api.py::test_unknown_route_returns_json PASSED                [ 71%]
+tests/test_api.py::test_metrics_count_requests PASSED                    [ 75%]
+tests/test_api.py::test_api_key_is_required_when_configured PASSED       [ 78%]
+tests/test_streamlit_app.py::test_starts_in_local_mode_with_a_welcome_message PASSED [ 82%]
+tests/test_streamlit_app.py::test_answers_a_typed_question PASSED        [ 85%]
+tests/test_streamlit_app.py::test_example_button_sends_the_question PASSED [ 89%]
+tests/test_streamlit_app.py::test_sample_screenshot_is_classified PASSED [ 92%]
+tests/test_streamlit_app.py::test_local_mode_works_outside_the_project PASSED [ 96%]
+tests/test_streamlit_app.py::test_new_conversation_clears_the_chat PASSED [100%]
+
+============================= 28 passed in 53.20s =============================

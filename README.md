@@ -1,126 +1,103 @@
-# HPC Cluster Assistant — Multimodal (NLP + Computer Vision)
+# HPC Cluster Assistant: Intelligent Multimodal Support Agent
 
-**This is an academic project.**
+**This is an academic project.** The cluster address and emails in the answers are examples.
 
-An assistant that answers frequently asked questions from users of a university HPC (High Performance Computing) cluster. It understands questions written in English and **interprets screenshots of terminal errors**, built with Python, NLTK, scikit-learn and PyTorch.
+**Live app:** https://hpc-assistant.streamlit.app
 
-| Notebook | Content | Colab |
-|---|---|---|
-| [`01_text_classifier`](notebooks/01_text_classifier.ipynb) | Text preprocessing, TF-IDF, Naive Bayes vs SVM | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Japh-ai/HPC-chatbot-nltk/blob/main/notebooks/01_text_classifier.ipynb) |
-| [`02_image_dataset`](notebooks/02_image_dataset.ipynb) | Synthetic terminal screenshot dataset | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Japh-ai/HPC-chatbot-nltk/blob/main/notebooks/02_image_dataset.ipynb) |
-| [`03_image_classifier`](notebooks/03_image_classifier.ipynb) | CNN with transfer learning: EfficientNet-B0 vs ResNet-50 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Japh-ai/HPC-chatbot-nltk/blob/main/notebooks/03_image_classifier.ipynb) |
-| [`04_multimodal_assistant`](notebooks/04_multimodal_assistant.ipynb) | Integration of both components, demos and evaluation | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Japh-ai/HPC-chatbot-nltk/blob/main/notebooks/04_multimodal_assistant.ipynb) |
-| [`hpc_chatbot`](notebooks/hpc_chatbot.ipynb) | First version: rule-based chatbot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Japh-ai/HPC-chatbot-nltk/blob/main/notebooks/hpc_chatbot.ipynb) |
+An assistant that answers frequently asked questions from users of a university HPC (High Performance Computing) cluster. It understands questions written in English, **interprets screenshots of terminal errors**, and an **intelligent agent** keeps track of the conversation and escalates to human support when it can't solve the problem.
+
+Built with Python, NLTK, scikit-learn, PyTorch, Flask and Streamlit.
 
 ## Problem
 
 New HPC cluster users (students, researchers, professors) keep asking the same basic questions: how to connect, submit a SLURM job, check its status or load software. Often they just send a screenshot of the error in their terminal. They wait hours or days for answers from a small support team, which spends its time on repetitive tickets.
 
-## Objective
+**Objective:** an assistant that answers these questions instantly, from a written question or a screenshot, and hands the case to a person when needed, so users get help 24/7 and the support team can focus on complex problems.
 
-Build an assistant that answers these frequent questions instantly, from a written question or a screenshot, so users get help 24/7 and the support team can focus on complex problems.
+**Scope:** 13 conversational intents (connecting via SSH, submitting, checking and cancelling SLURM jobs, submission and out-of-memory errors, software modules, support) and screenshots of 5 situations (SSH errors, `sbatch` errors, modules not found, the job queue and out-of-memory errors). It does not run commands, access real accounts or jobs, or read the exact text of a screenshot. English only.
 
-## Scope
+## Architecture
 
-**Covers:** greetings and goodbyes, connecting to the cluster (SSH), submitting, checking and cancelling SLURM jobs, job submission errors, out-of-memory errors, listing and loading software modules, and contacting support. Screenshots of 5 situations: SSH errors, `sbatch` errors, modules not found, the job queue (`squeue`) and out-of-memory errors.
+![Final architecture](docs/figures/architecture_final.png)
 
-**Out of scope:** running commands, accessing real user accounts or job data, reading the exact text of a screenshot, and diagnosing complex errors. English only.
+| Component | Where | What it does |
+|---|---|---|
+| Web interface | `app/streamlit_app.py`, on Streamlit Community Cloud | Chat, screenshot upload or sample screenshots, explanation of each decision, support ticket card, monitoring panel |
+| Cloudflare Tunnel | `cloudflared` on the laptop | Public HTTPS address for the API running on the laptop |
+| REST API | `api/app.py` (Flask) | Inference services, input validation, API key, error handling, logging and metrics |
+| Intelligent agent | `src/agent.py` | Hybrid agent: keeps the conversation state and decides the next action |
+| Chatbot / NLP | `src/preprocessing.py`, `models/text_classifier.joblib` | NLTK preprocessing, TF-IDF, SVM intent classifier |
+| Computer vision | `src/vision.py`, `models/image_classifier.pt` | EfficientNet-B0 fine-tuned with transfer learning |
+| Knowledge base | `data/intents.json` | Intents, training examples and answers |
 
-## How it works
+If the API is offline, the web app runs the agent itself (**local mode**), so the public app keeps working.
 
-```mermaid
-flowchart TB
-    user(["User"])
-    ui["Interface<br/>(Colab notebook / main.py)"]
-    kb["Knowledge base<br/>data/intents.json"]
+### Intelligent agent (hybrid)
 
-    subgraph text["Text component"]
-        pre["Preprocessing (NLTK)<br/>tokenize, normalize,<br/>stopwords, lemmatize"]
-        tfidf["TF-IDF<br/>words + char n-grams"]
-        svm["SVM intent classifier"]
-        pre --> tfidf --> svm
-    end
+![Agent coordination flow](docs/figures/agent_flow.png)
 
-    subgraph vision["Visual component"]
-        resize["Image preprocessing<br/>resize 256x384, normalize"]
-        cnn["EfficientNet-B0<br/>transfer learning"]
-        resize --> cnn
-    end
+- **Reactive layer:** the classifiers' confidence rules turn one message into a candidate answer. A screenshot classified with confidence ≥ 60% decides the answer; otherwise a text intent with confidence ≥ 30% does.
+- **Deliberative layer:** the agent remembers the current problem, how many solutions it has tried and how many messages it didn't understand, and chooses an action:
+  - **ANSWER:** gives the solution and asks *"Did that solve your problem?"*;
+  - **ASK_CLARIFICATION:** asks the user to describe the problem;
+  - **ESCALATE:** after two failed solutions, two messages not understood, or when the user asks for a person, it prepares a ticket for human support;
+  - **CLOSE:** ends the conversation.
 
-    rules["Multimodal integration<br/>decision rules"]
+## REST API
 
-    user -->|"question and/or screenshot"| ui
-    ui -->|"text"| pre
-    ui -->|"screenshot"| resize
-    svm -->|"intent + confidence"| rules
-    cnn -->|"class + confidence"| rules
-    kb -.->|"responses"| rules
-    rules -->|"reply"| ui
-    ui --> user
+| Method | Endpoint | Input | Output |
+|---|---|---|---|
+| GET | `/api/health` | – | Service and model status |
+| POST | `/api/chat` | `text` and/or `image` (file), optional `session_id` | Agent action, reply, classifier details, conversation state, ticket |
+| POST | `/api/predict/text` | `text` | Intent, confidence and top 3 intents |
+| POST | `/api/predict/image` | `image` (file) | Screenshot class and the probability of each class |
+| GET | `/api/metrics` | – | Requests, error rate, latency (average, p50, p95) and agent actions |
 
-    classDef person fill:#DBEAFE,stroke:#2563EB,stroke-width:2px,color:#1E3A8A
-    classDef interface fill:#EDE9FE,stroke:#7C3AED,stroke-width:2px,color:#4C1D95
-    classDef textmod fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
-    classDef visionmod fill:#FFE4E6,stroke:#E11D48,stroke-width:2px,color:#881337
-    classDef data fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#78350F
-    classDef integration fill:#E0F2FE,stroke:#0284C7,stroke-width:2px,color:#0C4A6E
+Requests are JSON or multipart forms. When the `HPC_API_KEY` environment variable is set, every endpoint except `/api/health` requires the header `X-API-Key`. Errors return JSON with a clear message: 400 (invalid request), 401 (missing key), 404, 413 (image over 5 MB), 415 (not a valid image) and 500. The log (`logs/api.log`) records only metadata, never the user's text or screenshots.
 
-    class user person
-    class ui interface
-    class pre,tfidf,svm textmod
-    class resize,cnn visionmod
-    class kb data
-    class rules integration
+```bash
+curl -X POST https://<tunnel>/api/chat -H "X-API-Key: <key>" -F "text=my training stopped" -F "image=@app/samples/out_of_memory.jpg"
 ```
-
-1. **Text component.** The message is tokenized, normalized, filtered (stopwords, keeping negations) and lemmatized with NLTK, represented with TF-IDF (words + character n-grams) and classified into one of 13 intents by a calibrated linear SVM.
-2. **Visual component.** The screenshot is resized and classified into one of 5 classes by EfficientNet-B0, pretrained on ImageNet and fine-tuned with transfer learning.
-3. **Integration.** Each screenshot class maps to an intent, so both components share one knowledge base. A screenshot classified with confidence ≥ 60% decides the answer; otherwise the text does; otherwise the assistant asks the user to describe the problem.
-
-### Knowledge base
-
-Each intent in [`data/intents.json`](data/intents.json) has a **tag** (the intent's name), **patterns** (30 example phrases, used to train the text classifier) and **responses** (what the assistant replies).
-
-## Project structure
-
-```
-HPC-chatbot-nltk/
-├── data/
-│   ├── intents.json        # knowledge base and text training data (13 intents x 30 examples)
-│   └── intents_v1.json     # first version's knowledge base
-├── notebooks/              # 01–04: second version; hpc_chatbot: first version
-├── src/
-│   ├── preprocessing.py    # NLTK text preprocessing
-│   ├── screenshots.py      # synthetic screenshot generator
-│   ├── vision.py           # CNN construction and prediction
-│   └── assistant.py        # multimodal assistant
-├── models/                 # trained text and image classifiers
-├── docs/figures/           # figures and evidence for the report
-├── main.py                 # command-line assistant
-└── requirements.txt
-```
-
-The screenshot images (`data/images/`) are not stored in the repository: the generator is deterministic, so `02_image_dataset.ipynb` recreates the exact same 1,250 images in about 30 seconds.
 
 ## Run it
 
-**Google Colab:** open a notebook with its badge above and click *Runtime → Run all*. Use a GPU runtime for `03_image_classifier`.
-
-**Locally** (Python 3.10+):
+Requirements: Python 3.10+ and `pip install -r requirements.txt`.
 
 ```bash
-pip install -r requirements.txt
+# 1. API (terminal 1)
+export HPC_API_KEY=<your key>            # PowerShell: $env:HPC_API_KEY = "<your key>"
+python api/app.py                        # http://127.0.0.1:5000
+
+# 2. Web interface (terminal 2)
+streamlit run app/streamlit_app.py
+
+# 3. Optional: command-line assistant
 python main.py
 ```
 
-Ask a question, or attach a screenshot with `/image path/to/file.png [question]`. Type `quit` to exit.
+## Deployment
 
+1. **GitHub:** the code is pushed to this repository.
+2. **Cloudflare Tunnel:** with the API running, `cloudflared tunnel --url http://localhost:5000` prints a public `https://….trycloudflare.com` address.
+3. **Streamlit Community Cloud:** a new app from this repository, main file `app/streamlit_app.py`, Python 3.12. Under *Secrets*:
+   ```toml
+   API_URL = "https://….trycloudflare.com"
+   API_KEY = "<your key>"
+   ```
+   The cloud app installs `app/requirements.txt` (CPU-only PyTorch, so local mode also works there).
+
+The quick tunnel's address changes every time `cloudflared` restarts, so `API_URL` has to be updated. The API is only reachable while the laptop is on; otherwise the app uses local mode.
+
+## Tests
+
+```bash
+python -m pytest tests -v                                          # 28 automated tests
+python scripts/functional_tests.py --url http://127.0.0.1:5000 --key <key>   # 18 HTTP scenarios
+python scripts/benchmark_api.py --url http://127.0.0.1:5000 --key <key>      # latency and throughput
 ```
-You: how do I kill a job?
-Bot: Cancel one job with scancel job_id, or all your jobs with scancel -u your_username.
-You: /image data/images/test/out_of_memory/out_of_memory_0213.jpg my job died
-Bot: Your screenshot shows a job that ran out of memory. Your job used more memory than it requested. ...
-```
+
+- **Automated tests** (`tests/`): agent decisions, API endpoints and errors, and the web interface (including local mode). Results: [`docs/results/pytest_results.txt`](docs/results/pytest_results.txt).
+- **Functional tests:** 18 scenarios against the running API, 18 passed. Results: [`docs/results/functional_tests.md`](docs/results/functional_tests.md).
 
 ## Results
 
@@ -139,8 +116,58 @@ Bot: Your screenshot shows a job that ran out of memory. Your job used more memo
 | **EfficientNet-B0** | **98.4%** | **98.4%** | **98.4%** | **98.4%** | **96.5%** | **4.0 M** |
 | ResNet-50 | 98.4% | 98.4% | 98.4% | 98.4% | 96.0% | 23.5 M |
 
-**Multimodal assistant:** with screenshots alone, 97.8% of the test screenshots get the right answer (95.5% with fonts never seen in training); the rest mostly get a request to describe the problem.
+**Performance of the API** (laptop with an RTX 5060 GPU, through HTTP)
 
-**Main limitations:** a small, hand-written text dataset; synthetic screenshots not yet validated on real ones; and images that are not terminal screenshots are still assigned to one of the 5 classes. Each notebook ends with a detailed analysis, and the full report is in [`docs/`](docs/).
+| Request | Average | p95 |
+|---|---|---|
+| Text message | 30 ms | 46 ms |
+| Screenshot | 78 ms | 97 ms |
+| Text, 8 simultaneous users | 166 ms | 206 ms (47.6 requests/s) |
 
-![Multimodal examples](docs/figures/multimodal_text_and_screenshot.png)
+Details: [`docs/results/api_benchmark.json`](docs/results/api_benchmark.json).
+
+## Project structure
+
+```
+HPC-chatbot-nltk/
+├── app/                    # Streamlit web interface, sample screenshots, cloud requirements
+├── api/app.py              # Flask REST API
+├── src/
+│   ├── agent.py            # hybrid intelligent agent
+│   ├── assistant.py        # reactive layer: combines both classifiers
+│   ├── preprocessing.py    # NLTK text preprocessing
+│   ├── vision.py           # CNN construction and prediction
+│   ├── monitoring.py       # API metrics
+│   └── screenshots.py      # synthetic screenshot generator
+├── data/intents.json       # knowledge base (13 intents x 30 examples)
+├── models/                 # trained text and image classifiers
+├── notebooks/              # training and evaluation (see below)
+├── tests/                  # automated tests
+├── scripts/                # functional tests, benchmark, diagrams
+├── docs/                   # figures, results and reports
+└── main.py                 # command-line assistant
+```
+
+| Notebook | Content |
+|---|---|
+| [`hpc_chatbot`](notebooks/hpc_chatbot.ipynb) | First version: rule-based chatbot |
+| [`01_text_classifier`](notebooks/01_text_classifier.ipynb) | Text preprocessing, TF-IDF, Naive Bayes vs SVM |
+| [`02_image_dataset`](notebooks/02_image_dataset.ipynb) | Synthetic terminal screenshot dataset |
+| [`03_image_classifier`](notebooks/03_image_classifier.ipynb) | CNN with transfer learning: EfficientNet-B0 vs ResNet-50 |
+| [`04_multimodal_assistant`](notebooks/04_multimodal_assistant.ipynb) | Integration of both classifiers and end-to-end evaluation |
+
+The screenshot images (`data/images/`) are not stored in the repository: the generator is deterministic, so `02_image_dataset.ipynb` recreates the same 1,250 images in about 30 seconds.
+
+## Ethics and limitations
+
+- **Privacy:** screenshots can show usernames, paths or IP addresses. They are processed in memory and never stored or logged; tickets keep only intents and classes.
+- **Transparency:** the app says it is an automated assistant, shows how each decision was made and its confidence, and warns that it can make mistakes.
+- **Human in the loop:** the agent escalates to a person instead of insisting when it can't solve the problem.
+- **Limits:** the screenshot classifier was trained on synthetic images and assigns any image to one of its 5 classes; the text model has 390 examples and works only in English.
+
+## Future improvements
+
+- Collect real questions and screenshots (from support tickets) to retrain and validate both models.
+- Add an "other image" class and read the screenshot text with OCR.
+- Use embeddings or a language model to understand unseen synonyms; add Spanish.
+- Host the API on a permanent server (with a fixed address) instead of a quick tunnel, and store tickets in a real help-desk system.

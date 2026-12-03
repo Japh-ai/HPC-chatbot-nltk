@@ -1,0 +1,188 @@
+{
+  "url": "http://127.0.0.1:5001",
+  "date": "2026-12-03 02:54",
+  "passed": 18,
+  "total": 18,
+  "scenarios": [
+    {
+      "id": "F01",
+      "scenario": "Service health",
+      "requests": 1,
+      "expected": "HTTP 200, HTTP ok",
+      "obtained": "HTTP 200, status=ok",
+      "reply": "",
+      "latency_ms": 31.3,
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "scenario": "Greeting",
+      "requests": 1,
+      "expected": "HTTP 200, action=ANSWER, intent=greeting",
+      "obtained": "HTTP 200, action=ANSWER, intent=greeting",
+      "reply": "Hello! Ask me about connecting to the cluster, running jobs or using software.",
+      "latency_ms": 25.0,
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "scenario": "Cluster question (synonym: kill)",
+      "requests": 1,
+      "expected": "HTTP 200, action=ANSWER, intent=cancel_job",
+      "obtained": "HTTP 200, action=ANSWER, intent=cancel_job",
+      "reply": "Use the command: scancel job_id to cancel a specific job. Did that solve your problem?",
+      "latency_ms": 33.1,
+      "passed": true
+    },
+    {
+      "id": "F04",
+      "scenario": "Typo (helo)",
+      "requests": 1,
+      "expected": "HTTP 200, action=ANSWER, intent=greeting",
+      "obtained": "HTTP 200, action=ANSWER, intent=greeting",
+      "reply": "Hi! I'm the HPC cluster assistant. How can I help you?",
+      "latency_ms": 20.1,
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "scenario": "Out-of-scope question",
+      "requests": 1,
+      "expected": "HTTP 200, action=ANSWER, intent=out_of_scope",
+      "obtained": "HTTP 200, action=ANSWER, intent=out_of_scope",
+      "reply": "Sorry, I can only help with questions about the HPC cluster: connecting, jobs, software and support.",
+      "latency_ms": 41.7,
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "scenario": "Screenshot only (SSH error)",
+      "requests": 1,
+      "expected": "HTTP 200, action=ANSWER, intent=connect_to_cluster, image_class=ssh_error",
+      "obtained": "HTTP 200, action=ANSWER, intent=connect_to_cluster, image_class=ssh_error",
+      "reply": "Your screenshot shows an SSH connection error. Connect with: ssh username@cluster_address. If the connection is refused or times out, check that you are on the ",
+      "latency_ms": 152.8,
+      "passed": true
+    },
+    {
+      "id": "F07",
+      "scenario": "Vague text + screenshot (out of memory)",
+      "requests": 1,
+      "expected": "HTTP 200, action=ANSWER, intent=out_of_memory, source=image",
+      "obtained": "HTTP 200, action=ANSWER, intent=out_of_memory, source=image",
+      "reply": "Your screenshot shows a job that ran out of memory. Your job used more memory than it requested. Increase it in your script with #SBATCH --mem=16G (or --mem-per",
+      "latency_ms": 94.6,
+      "passed": true
+    },
+    {
+      "id": "F08",
+      "scenario": "Problem solved in two turns",
+      "requests": 2,
+      "expected": "HTTP 200, action=ANSWER, intent=thanks",
+      "obtained": "HTTP 200, action=ANSWER, intent=thanks",
+      "reply": "Great, I'm glad it's solved! Is there anything else I can help you with?",
+      "latency_ms": 52.4,
+      "passed": true
+    },
+    {
+      "id": "F09",
+      "scenario": "Two failed solutions, escalation",
+      "requests": 3,
+      "expected": "HTTP 200, action=ESCALATE, ticket=True",
+      "obtained": "HTTP 200, action=ESCALATE, ticket=9329BB2B",
+      "reply": "I'll pass your case to the HPC support team. I prepared ticket 9329BB2B with a summary of our conversation. Email support@hpc.edu with this ticket ID and a pers",
+      "latency_ms": 77.0,
+      "passed": true
+    },
+    {
+      "id": "F10",
+      "scenario": "User asks for a person",
+      "requests": 1,
+      "expected": "HTTP 200, action=ESCALATE, ticket=True",
+      "obtained": "HTTP 200, action=ESCALATE, ticket=30F13A24",
+      "reply": "I'll pass your case to the HPC support team. I prepared ticket 30F13A24 with a summary of our conversation. Email support@hpc.edu with this ticket ID and a pers",
+      "latency_ms": 36.9,
+      "passed": true
+    },
+    {
+      "id": "F11",
+      "scenario": "Not understood twice",
+      "requests": 2,
+      "expected": "HTTP 200, action=ESCALATE",
+      "obtained": "HTTP 200, action=ESCALATE",
+      "reply": "I'll pass your case to the HPC support team. I prepared ticket EDC10CC7 with a summary of our conversation. Email support@hpc.edu with this ticket ID and a pers",
+      "latency_ms": 63.8,
+      "passed": true
+    },
+    {
+      "id": "F12",
+      "scenario": "Goodbye closes the conversation",
+      "requests": 1,
+      "expected": "HTTP 200, action=CLOSE",
+      "obtained": "HTTP 200, action=CLOSE",
+      "reply": "Goodbye! If you have more questions, feel free to ask.",
+      "latency_ms": 28.0,
+      "passed": true
+    },
+    {
+      "id": "F13",
+      "scenario": "Empty request",
+      "requests": 1,
+      "expected": "HTTP 400",
+      "obtained": "HTTP 400, error=\"Send a message in 'text', a screenshot in 'image', or both.\"",
+      "reply": "",
+      "latency_ms": 10.1,
+      "passed": true
+    },
+    {
+      "id": "F14",
+      "scenario": "File that is not an image",
+      "requests": 1,
+      "expected": "HTTP 415",
+      "obtained": "HTTP 415, error=\"Unsupported file type. Use one of: .bmp, .jpeg, .jpg, .png, .webp.\"",
+      "reply": "",
+      "latency_ms": 29.9,
+      "passed": true
+    },
+    {
+      "id": "F15",
+      "scenario": "Corrupt image",
+      "requests": 1,
+      "expected": "HTTP 415",
+      "obtained": "HTTP 415, error=\"The file is not a valid image.\"",
+      "reply": "",
+      "latency_ms": 171.2,
+      "passed": true
+    },
+    {
+      "id": "F16",
+      "scenario": "Image over 5 MB",
+      "requests": 1,
+      "expected": "HTTP 413",
+      "obtained": "HTTP 413, error=\"The file is too large (maximum 5 MB).\"",
+      "reply": "",
+      "latency_ms": 12.1,
+      "passed": true
+    },
+    {
+      "id": "F17",
+      "scenario": "Request without API key",
+      "requests": 1,
+      "expected": "HTTP 401",
+      "obtained": "HTTP 401, error=\"Invalid or missing API key.\"",
+      "reply": "",
+      "latency_ms": 23.5,
+      "passed": true
+    },
+    {
+      "id": "F18",
+      "scenario": "Monitoring metrics",
+      "requests": 1,
+      "expected": "HTTP 200, total_requests",
+      "obtained": "HTTP 200, total_requests=22",
+      "reply": "",
+      "latency_ms": 7.0,
+      "passed": true
+    }
+  ]
+}

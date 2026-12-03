@@ -60,7 +60,8 @@ def test_local_mode_works_outside_the_project(tmp_path):
     """)
     result = subprocess.run([sys.executable, "-I", "-c", script], cwd=tmp_path, capture_output=True, text=True,
                             env={**os.environ, "API_URL": "http://127.0.0.1:9"}, timeout=300)
-    assert "HPC cluster assistant" in result.stdout, result.stderr[-2000:]
+    # The greeting has two possible replies; both mention the cluster, the error message does not
+    assert "cluster" in result.stdout and "went wrong" not in result.stdout, result.stderr[-2000:]
 
 
 def test_new_conversation_clears_the_chat(app):

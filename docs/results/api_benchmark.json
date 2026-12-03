@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-03 02:54",
+  "results": {
+    "text (API, GPU)": {
+      "requests": 100,
+      "average_ms": 30.2,
+      "p50_ms": 29.7,
+      "p95_ms": 46.2,
+      "max_ms": 57.0
+    },
+    "screenshot (API, GPU)": {
+      "requests": 50,
+      "average_ms": 77.9,
+      "p50_ms": 73.4,
+      "p95_ms": 96.8,
+      "max_ms": 112.9
+    },
+    "text, 8 simultaneous users (API)": {
+      "requests": 200,
+      "average_ms": 165.8,
+      "p50_ms": 167.5,
+      "p95_ms": 206.3,
+      "max_ms": 233.2,
+      "throughput_rps": 47.6
+    },
+    "text (local mode, CPU)": {
+      "requests": 100,
+      "average_ms": 12.5,
+      "p50_ms": 12.2,
+      "p95_ms": 16.6,
+      "max_ms": 18.1
+    },
+    "screenshot (local mode, CPU)": {
+      "requests": 30,
+      "average_ms": 42.5,
+      "p50_ms": 41.1,
+      "p95_ms": 45.5,
+      "max_ms": 83.4
+    }
+  },
+  "server_metrics": {
+    "active_sessions": 362,
+    "agent_actions": {
+      "ANSWER": 361,
+      "ASK_CLARIFICATION": 1,
+      "CLOSE": 1,
+      "ESCALATE": 3
+    },
+    "error_rate": 0.0134,
+    "latency_ms": {
+      "average": 82.9,
+      "max": 194.9,
+      "p50": 93.2,
+      "p95": 157.8
+    },
+    "requests_by_endpoint": {
+      "/api/chat": 371,
+      "/api/health": 2,
+      "/api/metrics": 1
+    },
+    "responses_by_status": {
+      "200": 369,
+      "400": 1,
+      "401": 1,
+      "413": 1,
+      "415": 2
+    },
+    "total_requests": 374,
+    "uptime_seconds": 47
+  }
+}
