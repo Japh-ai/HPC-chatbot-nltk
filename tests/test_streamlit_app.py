@@ -1,5 +1,10 @@
 """Headless tests of the Streamlit interface (local mode: no API server is running)."""
 
+import os
+import subprocess
+import sys
+import textwrap
+
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -42,6 +47,20 @@ def test_sample_screenshot_is_classified(app):
     app.sidebar.selectbox[0].select("out_of_memory").run()
     next(b for b in app.sidebar.button if b.label == "Send screenshot only").click().run()
     assert "ran out of memory" in assistant_replies(app)[-1]
+
+
+def test_local_mode_works_outside_the_project(tmp_path):
+    """Like on Streamlit Cloud: a fresh process, run from outside the project folder."""
+    script = textwrap.dedent(f"""
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file({APP!r}, default_timeout=120)
+        app.run()
+        app.chat_input[0].set_value("hello").run()
+        print([m.markdown[0].value for m in app.chat_message if m.name == "assistant"][-1])
+    """)
+    result = subprocess.run([sys.executable, "-I", "-c", script], cwd=tmp_path, capture_output=True, text=True,
+                            env={**os.environ, "API_URL": "http://127.0.0.1:9"}, timeout=300)
+    assert "HPC cluster assistant" in result.stdout, result.stderr[-2000:]
 
 
 def test_new_conversation_clears_the_chat(app):

@@ -18,6 +18,7 @@ import streamlit as st
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))  # makes `src` importable for local mode
 SAMPLES = Path(__file__).resolve().parent / "samples"
 TIMEOUT_SECONDS = 30
 EXAMPLES = ["How do I connect to the cluster?", "How do I submit a job?", "My job got oom killed",
@@ -57,7 +58,6 @@ def api_is_up():
 
 @st.cache_resource(show_spinner="Loading the models (first time only)...")
 def local_agent():
-    sys.path.insert(0, str(ROOT))
     from src.agent import HPCAgent
     return HPCAgent(root=ROOT)
 
